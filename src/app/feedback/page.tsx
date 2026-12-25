@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import React, { useState } from 'react';
 
 const FeedbackPage: React.FC = () => {
@@ -37,7 +38,7 @@ const FeedbackPage: React.FC = () => {
 
       if (data.success) {
         console.log("Submission successful");
-        window.location.href = '/thank-you';
+        window.location.href = '/thankyou';
       } else {
         console.error("Submission failed with response data:", data);
         window.location.href = '/error';
@@ -92,7 +93,7 @@ const FeedbackPage: React.FC = () => {
               name="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full border rounded px-4 py -2 text-black bg-[#f4eae4]"
+              className="w-full border rounded px-4 py-2 text-black bg-[#f4eae4]"
               required
             />
           </div>
@@ -114,6 +115,10 @@ const FeedbackPage: React.FC = () => {
           >
             Submit
           </button>
+          <p className="text-sm text-center pb-8">
+            Your answers are emailed to The Foot Collective. See{" "}
+            <Link href="/privacy" className="underline">privacy and terms</Link>.
+          </p>
         </form>
       </section>
     </div>
