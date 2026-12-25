@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useCallback } from 'react';
-import { useMediaQuery } from 'react-responsive';
+import { useIsMobile } from '@/lib/useIsMobile';
 import { ChevronLeft, ChevronRight, Download, Share2, Home, Zap, Bitcoin } from 'lucide-react';
 
 const PDF_URL = '/Apollo Protocol v0.97_840,000.pdf';
@@ -125,7 +125,7 @@ const ActionButtons: React.FC = () => {
 };
 
 const Whitepaper: React.FC = () => {
-  const isMobile = useMediaQuery({ maxWidth: 767 });
+  const isMobile = useIsMobile();
 
   return (
     <div className="min-h-screen bg-[#301f13] flex flex-col justify-center items-center p-4">
@@ -133,7 +133,7 @@ const Whitepaper: React.FC = () => {
         <div className="p-4">
           <h1 className="text-2xl font-bold text-white mb-4">Apollo Protocol Whitepaper</h1>
           <div className="mb-8">
-            {isMobile ? <MobileSlides /> : <PDFViewer />}
+            {isMobile === null ? null : isMobile ? <MobileSlides /> : <PDFViewer />}
           </div>
           <ActionButtons />
         </div>
